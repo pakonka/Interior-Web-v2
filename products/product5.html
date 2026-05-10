@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bok Dining Chair</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+
+    <script src="https://www.w3schools.com/lib/w3.js"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://code.jquery.com/jquery-3.5.0.min.js"></script>
+
+    <script>
+      $(() => {
+        $(".image-slider img").click(function () {
+          let imgPath = $(this).attr("src");
+          $("#main-image").attr("src", imgPath);
+        });
+      });
+    </script>
+  </head>
+
+  <body>
+    <div w3-include-html="../header1.html"></div>
+
+    <div class="div-slider">
+      <div class="image-slider">
+        <img
+          src="https://www.2modern.com/cdn/shop/products/ethnicraft-bok-dining-chair_580x.jpg?v=1656548488"
+        />
+        <img
+          src="https://www.2modern.com/cdn/shop/products/bok-dining-chair_view-add02_580x.jpg?v=1684989971"
+        />
+        <img
+          src="https://www.2modern.com/cdn/shop/products/bok-dining-chair_view-add06_580x.jpg?v=1656548488"
+        />
+        <img
+          src="https://www.2modern.com/cdn/shop/products/bok-dining-chair_view-add07_580x.jpg?v=1684989971"
+        />
+      </div>
+
+      <div class="main-image">
+        <img
+          src="https://www.2modern.com/cdn/shop/products/ethnicraft-bok-dining-chair_580x.jpg?v=1656548488"
+          id="main-image"
+        />
+      </div>
+
+      <div class="slider-buy">
+        <h1>Bok Dining Chair</h1>
+
+        <i
+          >from <strong>$ <span>869</span></strong></i
+        >
+
+        <div class="grid-buy">
+          <input
+            type="number"
+            min="1"
+            value="1"
+            style="margin: 10px; width: 70px; text-align: center"
+          />
+          <button id="addCartBtn">ADD TO CART</button>
+        </div>
+
+        <div class="shipping">
+          <ul>
+            <li>Free Shipping</li>
+            <li>Ships in 8-10 business days</li>
+            <li>30 Day Return</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="middle-line">
+      <div>Best Seller</div>
+      <div>Sustainable Brand</div>
+      <div>Warranty Included</div>
+    </div>
+
+    <div class="slider-description">
+      <div class="description-left">
+        <h2>Why We Love It</h2>
+        <p>Arrives fully assembled and ready to use.</p>
+        <p>Scandi design detail.</p>
+        <p>Sustainably sourced materials.</p>
+      </div>
+
+      <div class="description-main">
+        <strong>Description</strong>
+        <p>
+          Stylish dining chair crafted from solid oak wood with Nordic design.
+        </p>
+      </div>
+    </div>
+
+    <!-- CART + FOOTER -->
+    <div w3-include-html="../cart.html"></div>
+    <div w3-include-html="../footer.html"></div>
+
+    <script src="../js/script1.js"></script>
+
+    <script>
+      w3.includeHTML(() => {
+        const cartBtn = document.querySelector(".cartbtn");
+        const cartClose = document.querySelector(".cart-exit");
+
+        const btn = document.getElementById("addCartBtn");
+
+        btn.addEventListener("click", () => {
+          const product = document.querySelector(".slider-buy");
+
+          const img = document.querySelector("#main-image").src;
+          const name = product.querySelector("h1").textContent;
+          const price = parseFloat(product.querySelector("span").textContent);
+          const qty = parseInt(product.querySelector("input").value);
+
+          window.addcart({
+            id: name,
+            img,
+            name,
+            price,
+            qtt: qty,
+          });
+
+          const cart = document.querySelector(".cart");
+
+          if (cart) {
+            cart.classList.add("active");
+          } else {
+            console.log("Cart not found");
+          }
+        });
+
+        // open button
+        if (cartBtn) {
+          cartBtn.addEventListener("click", () => {
+            document.querySelector(".cart")?.classList.add("active");
+          });
+        }
+
+        // close button
+        if (cartClose) {
+          cartClose.addEventListener("click", () => {
+            document.querySelector(".cart")?.classList.remove("active");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
